@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Notetome",
+  "version": "0.1.0",
+  "identifier": "io.github.tzurrr.notetome",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Notetome",
+        "width": 1100,
+        "height": 760,
+        "minWidth": 380,
+        "minHeight": 420,
+        "center": true,
+        "backgroundColor": "#fbfaf7"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data:",
+      "devCsp": null
+    }
+  },
+  "plugins": {
+    "fs": {
+      "requireLiteralLeadingDot": false
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "shortDescription": "A notepad that thinks ahead",
+    "longDescription": "Notetome is a notepad that turns a line ending in a colon into a list, keeps notes as plain Markdown files, and handles Hebrew and English side by side.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "fileAssociations": [
+      {
+        "ext": ["md", "markdown"],
+        "name": "Markdown",
+        "description": "Markdown note",
+        "mimeType": "text/markdown",
+        "role": "Editor"
+      },
+      {
+        "ext": ["txt"],
+        "name": "Text",
+        "description": "Plain text",
+        "mimeType": "text/plain",
+        "role": "Editor"
+      }
+    ]
+  }
+}
